@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: "terraform"
+    directory: "/groups/fil"
+    schedule:
+      interval: "cron"
+      cronjob: "0 9 * * 1"
+    registries:
+      - github-dependabot
+    groups:
+      version-updates:
+        applies-to: "version-updates"
+        patterns:
+          - "*"
+      security-updates:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
+registries:
+  github-dependabot:
+    type: git
+    url: https://github.com
+    username: x-access-token
+    password: ${{secrets.DEPENDABOT_GITHUB_ACCESS_TOKEN}}
